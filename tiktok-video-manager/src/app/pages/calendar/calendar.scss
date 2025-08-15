@@ -1,0 +1,664 @@
+.calendar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    gap: 2rem;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    
+    .title-section {
+      flex: 1;
+      
+      h1 {
+        font-size: 2.5rem;
+        font-weight: 600;
+        color: var(--tiktok-white);
+        margin: 0 0 0.5rem 0;
+        background: linear-gradient(135deg, var(--tiktok-red), var(--tiktok-pink));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      p {
+        color: var(--tiktok-gray-400);
+        font-size: 1.1rem;
+        margin: 0;
+      }
+    }
+    
+    .add-button {
+      white-space: nowrap;
+    }
+  }
+  
+  .stats-overview {
+    margin-bottom: 2rem;
+    
+    .stats-card {
+      background-color: var(--tiktok-gray-800);
+      border: 1px solid var(--tiktok-gray-700);
+      
+      .upcoming-events {
+        h3 {
+          color: var(--tiktok-white);
+          margin: 0 0 1.5rem 0;
+          font-size: 1.25rem;
+        }
+        
+        .events-list {
+          display: grid;
+          gap: 1rem;
+          
+          .event-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background-color: var(--tiktok-gray-700);
+            border-radius: 8px;
+            border-left: 4px solid var(--tiktok-red);
+            
+            .event-date {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              min-width: 60px;
+              
+              .date-day {
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: var(--tiktok-white);
+                line-height: 1;
+              }
+              
+              .date-month {
+                font-size: 0.8rem;
+                color: var(--tiktok-gray-400);
+                text-transform: uppercase;
+              }
+            }
+            
+            .event-content {
+              flex: 1;
+              
+              .event-title {
+                color: var(--tiktok-white);
+                font-weight: 600;
+                margin-bottom: 0.5rem;
+              }
+              
+              .event-meta {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                color: var(--tiktok-gray-400);
+                font-size: 0.9rem;
+                
+                mat-icon {
+                  font-size: 1rem;
+                  width: 1rem;
+                  height: 1rem;
+                }
+                
+                .priority-chip {
+                  font-size: 0.75rem;
+                  height: 20px;
+                  
+                  &.priority-high {
+                    background-color: rgba(239, 68, 68, 0.1);
+                    color: var(--tiktok-red);
+                  }
+                  
+                  &.priority-medium {
+                    background-color: rgba(236, 72, 153, 0.1);
+                    color: var(--tiktok-pink);
+                  }
+                  
+                  &.priority-low {
+                    background-color: rgba(107, 114, 128, 0.1);
+                    color: var(--tiktok-gray-400);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .add-event-card {
+    background-color: var(--tiktok-gray-800);
+    border: 1px solid var(--tiktok-gray-700);
+    margin-bottom: 2rem;
+    
+    mat-card-header {
+      mat-card-title {
+        color: var(--tiktok-white);
+        font-weight: 600;
+      }
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      
+      @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 0;
+      }
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+      
+      .full-width {
+        width: 100%;
+      }
+      
+      mat-form-field {
+        flex: 1;
+        
+        &.mat-mdc-form-field {
+          .mat-mdc-text-field-wrapper {
+            background-color: var(--tiktok-gray-700);
+            border-radius: 8px;
+            
+            .mat-mdc-form-field-outline {
+              color: var(--tiktok-gray-600);
+            }
+            
+            .mat-mdc-form-field-outline-thick {
+              color: var(--tiktok-red);
+            }
+            
+            &:hover .mat-mdc-form-field-outline {
+              color: var(--tiktok-gray-500);
+            }
+          }
+          
+          &.mat-focused {
+            .mat-mdc-text-field-wrapper .mat-mdc-form-field-outline-thick {
+              color: var(--tiktok-red);
+            }
+          }
+        }
+        
+        mat-label {
+          color: var(--tiktok-gray-300) !important;
+          
+          &.mat-focused {
+            color: var(--tiktok-red) !important;
+          }
+        }
+        
+        input, textarea, mat-select {
+          color: var(--tiktok-white) !important;
+        }
+        
+        mat-select {
+          .mat-mdc-select-trigger {
+            color: var(--tiktok-white);
+          }
+          
+          .mat-mdc-select-arrow {
+            color: var(--tiktok-gray-400);
+          }
+        }
+        
+        mat-error {
+          color: var(--tiktok-red) !important;
+        }
+      }
+    }
+    
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 2rem;
+      
+      @media (max-width: 768px) {
+        flex-direction: column-reverse;
+      }
+    }
+  }
+  
+  .calendar-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: var(--tiktok-gray-800);
+    border-radius: 8px;
+    border: 1px solid var(--tiktok-gray-700);
+    
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      
+      .current-month {
+        color: var(--tiktok-white);
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+        text-transform: capitalize;
+      }
+    }
+  }
+  
+  .calendar-grid {
+    background-color: var(--tiktok-gray-800);
+    border: 1px solid var(--tiktok-gray-700);
+    border-radius: 8px;
+    overflow: hidden;
+    
+    .calendar-header-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background-color: var(--tiktok-gray-700);
+      
+      .calendar-header-cell {
+        padding: 1rem;
+        text-align: center;
+        font-weight: 600;
+        color: var(--tiktok-gray-300);
+        border-right: 1px solid var(--tiktok-gray-600);
+        
+        &:last-child {
+          border-right: none;
+        }
+      }
+    }
+    
+    .calendar-body {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      
+      .calendar-cell {
+        min-height: 120px;
+        padding: 0.5rem;
+        border-right: 1px solid var(--tiktok-gray-700);
+        border-bottom: 1px solid var(--tiktok-gray-700);
+        position: relative;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        
+        &:hover {
+          background-color: var(--tiktok-gray-750);
+        }
+        
+        &.today {
+          background-color: rgba(239, 68, 68, 0.1);
+          
+          .day-number {
+            background-color: var(--tiktok-red);
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+          }
+        }
+        
+        &.other-month {
+          opacity: 0.4;
+        }
+        
+        &.selected {
+          background-color: rgba(236, 72, 153, 0.1);
+          border: 2px solid var(--tiktok-pink);
+        }
+        
+        &:nth-child(7n) {
+          border-right: none;
+        }
+        
+        .day-number {
+          color: var(--tiktok-white);
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+        }
+        
+        .day-events {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          
+          .event-dot {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            
+            &.event-video {
+              background-color: rgba(34, 197, 94, 0.2);
+              color: #22c55e;
+              border-left: 3px solid #22c55e;
+            }
+            
+            &.event-idea {
+              background-color: rgba(236, 72, 153, 0.2);
+              color: var(--tiktok-pink);
+              border-left: 3px solid var(--tiktok-pink);
+            }
+            
+            &.event-planning {
+              background-color: rgba(239, 68, 68, 0.2);
+              color: var(--tiktok-red);
+              border-left: 3px solid var(--tiktok-red);
+            }
+            
+            &:hover {
+              transform: scale(1.05);
+              box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            }
+            
+            .event-title {
+              display: block;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              max-width: 100px;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .today-sidebar {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 280px;
+    z-index: 10;
+    
+    @media (max-width: 1400px) {
+      position: static;
+      width: auto;
+      transform: none;
+      margin-top: 2rem;
+    }
+    
+    mat-card {
+      background-color: var(--tiktok-gray-800);
+      border: 1px solid var(--tiktok-gray-700);
+      
+      mat-card-title {
+        color: var(--tiktok-white);
+        font-weight: 600;
+      }
+      
+      .today-event {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--tiktok-gray-700);
+        
+        &:last-child {
+          border-bottom: none;
+        }
+        
+        .event-time {
+          color: var(--tiktok-red);
+          font-weight: 600;
+          font-size: 0.9rem;
+          min-width: 50px;
+        }
+        
+        .event-content {
+          flex: 1;
+          
+          .event-title {
+            color: var(--tiktok-white);
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+          }
+          
+          .event-type {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--tiktok-gray-400);
+            font-size: 0.8rem;
+            
+            mat-icon {
+              font-size: 1rem;
+              width: 1rem;
+              height: 1rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.event-menu-content {
+  padding: 1rem;
+  max-width: 300px;
+  
+  .event-details {
+    margin-bottom: 1rem;
+    
+    h4 {
+      color: var(--tiktok-white);
+      margin: 0 0 0.5rem 0;
+      font-size: 1.1rem;
+    }
+    
+    p {
+      color: var(--tiktok-gray-300);
+      margin: 0 0 1rem 0;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    
+    .event-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      color: var(--tiktok-gray-400);
+      font-size: 0.9rem;
+      
+      mat-icon {
+        font-size: 1rem;
+        width: 1rem;
+        height: 1rem;
+      }
+      
+      mat-chip {
+        font-size: 0.75rem;
+        height: 20px;
+        
+        &.priority-high {
+          background-color: rgba(239, 68, 68, 0.1);
+          color: var(--tiktok-red);
+        }
+        
+        &.priority-medium {
+          background-color: rgba(236, 72, 153, 0.1);
+          color: var(--tiktok-pink);
+        }
+        
+        &.priority-low {
+          background-color: rgba(107, 114, 128, 0.1);
+          color: var(--tiktok-gray-400);
+        }
+      }
+    }
+    
+    .event-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      
+      mat-chip {
+        background-color: var(--tiktok-gray-700);
+        color: var(--tiktok-gray-300);
+        font-size: 0.75rem;
+        height: 20px;
+      }
+    }
+  }
+  
+  .event-actions {
+    border-top: 1px solid var(--tiktok-gray-700);
+    padding-top: 1rem;
+    
+    button {
+      width: 100%;
+      justify-content: flex-start;
+      
+      mat-icon {
+        margin-right: 0.5rem;
+      }
+    }
+  }
+}
+
+// Light theme overrides
+:host-context(.light-theme) {
+  .calendar-container {
+    .calendar-header {
+      .title-section {
+        h1 {
+          color: var(--tiktok-gray-900);
+        }
+        
+        p {
+          color: var(--tiktok-gray-600);
+        }
+      }
+    }
+    
+    .stats-overview .stats-card {
+      background-color: var(--tiktok-white);
+      border: 1px solid var(--tiktok-gray-300);
+      
+      .upcoming-events {
+        h3 {
+          color: var(--tiktok-gray-900);
+        }
+        
+        .events-list .event-item {
+          background-color: var(--tiktok-gray-100);
+          
+          .event-date .date-day {
+            color: var(--tiktok-gray-900);
+          }
+          
+          .event-content .event-title {
+            color: var(--tiktok-gray-900);
+          }
+        }
+      }
+    }
+    
+    .add-event-card {
+      background-color: var(--tiktok-white);
+      border: 1px solid var(--tiktok-gray-300);
+      
+      mat-card-title {
+        color: var(--tiktok-gray-900) !important;
+      }
+      
+      .form-row mat-form-field {
+        mat-label {
+          color: var(--tiktok-gray-600);
+        }
+        
+        input, textarea {
+          color: var(--tiktok-gray-900);
+        }
+      }
+    }
+    
+    .calendar-navigation {
+      background-color: var(--tiktok-white);
+      border: 1px solid var(--tiktok-gray-300);
+      
+      .nav-controls .current-month {
+        color: var(--tiktok-gray-900);
+      }
+    }
+    
+    .calendar-grid {
+      background-color: var(--tiktok-white);
+      border: 1px solid var(--tiktok-gray-300);
+      
+      .calendar-header-row {
+        background-color: var(--tiktok-gray-100);
+        
+        .calendar-header-cell {
+          color: var(--tiktok-gray-700);
+          border-right: 1px solid var(--tiktok-gray-300);
+        }
+      }
+      
+      .calendar-body .calendar-cell {
+        border-right: 1px solid var(--tiktok-gray-300);
+        border-bottom: 1px solid var(--tiktok-gray-300);
+        
+        &:hover {
+          background-color: var(--tiktok-gray-50);
+        }
+        
+        .day-number {
+          color: var(--tiktok-gray-900);
+        }
+      }
+    }
+    
+    .today-sidebar mat-card {
+      background-color: var(--tiktok-white);
+      border: 1px solid var(--tiktok-gray-300);
+      
+      mat-card-title {
+        color: var(--tiktok-gray-900);
+      }
+      
+      .today-event {
+        border-bottom: 1px solid var(--tiktok-gray-300);
+        
+        .event-content .event-title {
+          color: var(--tiktok-gray-900);
+        }
+      }
+    }
+  }
+  
+  .event-menu-content {
+    .event-details {
+      h4 {
+        color: var(--tiktok-gray-900);
+      }
+      
+      p {
+        color: var(--tiktok-gray-700);
+      }
+    }
+  }
+}

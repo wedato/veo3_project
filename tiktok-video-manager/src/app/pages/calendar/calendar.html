@@ -1,0 +1,244 @@
+<div class="calendar-container">
+  <!-- Header -->
+  <div class="calendar-header">
+    <div class="title-section">
+      <h1>Calendrier de Publication</h1>
+      <p>Planifiez et gérez vos publications TikTok</p>
+    </div>
+    
+    <button mat-raised-button color="primary" (click)="toggleAddForm()" class="add-button">
+      <mat-icon>add</mat-icon>
+      Ajouter un événement
+    </button>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="stats-overview" *ngIf="upcomingEvents().length > 0">
+    <mat-card class="stats-card">
+      <mat-card-content>
+        <div class="upcoming-events">
+          <h3>Prochains événements</h3>
+          <div class="events-list">
+            <div class="event-item" *ngFor="let event of upcomingEvents()">
+              <div class="event-date">
+                <span class="date-day">{{ event.date.getDate() }}</span>
+                <span class="date-month">{{ event.date.toLocaleDateString('fr-FR', { month: 'short' }) }}</span>
+              </div>
+              <div class="event-content">
+                <div class="event-title">{{ event.title }}</div>
+                <div class="event-meta">
+                  <mat-icon [color]="getEventTypeColor(event.type)">{{ getEventTypeIcon(event.type) }}</mat-icon>
+                  <span>{{ formatEventTime(event.date) }}</span>
+                  <mat-chip class="priority-chip" [class]="'priority-' + event.priority">
+                    {{ event.priority === 'high' ? 'Haute' : event.priority === 'medium' ? 'Moyenne' : 'Basse' }}
+                  </mat-chip>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Add Event Form -->
+  <mat-card class="add-event-card" *ngIf="showAddForm()">
+    <mat-card-header>
+      <mat-card-title>Nouvel événement</mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <form [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <mat-form-field class="full-width">
+            <mat-label>Titre de l'événement</mat-label>
+            <input matInput formControlName="title" placeholder="Ex: Publication vidéo morning routine">
+            <mat-error *ngIf="eventForm.get('title')?.hasError('required')">
+              Le titre est requis
+            </mat-error>
+            <mat-error *ngIf="eventForm.get('title')?.hasError('minlength')">
+              Le titre doit contenir au moins 3 caractères
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field class="full-width">
+            <mat-label>Description (optionnel)</mat-label>
+            <textarea matInput formControlName="description" rows="3" placeholder="Détails sur l'événement..."></textarea>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field>
+            <mat-label>Date</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="date">
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Heure</mat-label>
+            <input matInput type="time" formControlName="time">
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Type</mat-label>
+            <mat-select formControlName="type">
+              <mat-option value="planning">Planification</mat-option>
+              <mat-option value="video">Vidéo</mat-option>
+              <mat-option value="idea">Idée à développer</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-row">
+          <mat-form-field>
+            <mat-label>Priorité</mat-label>
+            <mat-select formControlName="priority">
+              <mat-option value="low">Basse</mat-option>
+              <mat-option value="medium">Moyenne</mat-option>
+              <mat-option value="high">Haute</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Vues estimées</mat-label>
+            <input matInput type="number" formControlName="estimatedViews" placeholder="50000">
+          </mat-form-field>
+
+          <mat-form-field class="full-width">
+            <mat-label>Tags (séparés par des virgules)</mat-label>
+            <input matInput formControlName="tags" placeholder="lifestyle, morning, routine">
+          </mat-form-field>
+        </div>
+
+        <div class="form-actions">
+          <button mat-button type="button" (click)="toggleAddForm()">
+            Annuler
+          </button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="!eventForm.valid">
+            <mat-icon>add</mat-icon>
+            Ajouter l'événement
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Calendar Navigation -->
+  <div class="calendar-navigation">
+    <div class="nav-controls">
+      <button mat-icon-button (click)="previousMonth()">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      
+      <h2 class="current-month">
+        {{ currentMonth().monthName }} {{ currentMonth().year }}
+      </h2>
+      
+      <button mat-icon-button (click)="nextMonth()">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+    
+    <button mat-button (click)="goToToday()">
+      Aujourd'hui
+    </button>
+  </div>
+
+  <!-- Calendar Grid -->
+  <div class="calendar-grid">
+    <!-- Week headers -->
+    <div class="calendar-header-row">
+      <div class="calendar-header-cell">Lun</div>
+      <div class="calendar-header-cell">Mar</div>
+      <div class="calendar-header-cell">Mer</div>
+      <div class="calendar-header-cell">Jeu</div>
+      <div class="calendar-header-cell">Ven</div>
+      <div class="calendar-header-cell">Sam</div>
+      <div class="calendar-header-cell">Dim</div>
+    </div>
+
+    <!-- Calendar days -->
+    <div class="calendar-body">
+      <div 
+        class="calendar-cell"
+        *ngFor="let day of calendarDays()"
+        [class.today]="isToday(day)"
+        [class.other-month]="!isCurrentMonth(day)"
+        [class.selected]="isSelected(day)"
+        (click)="selectDate(day)"
+      >
+        <div class="day-number">{{ day.getDate() }}</div>
+        
+        <div class="day-events" *ngIf="getEventsForDay(day).length > 0">
+          <div 
+            class="event-dot"
+            *ngFor="let event of getEventsForDay(day)"
+            [class]="'event-' + event.type"
+            [title]="event.title + ' - ' + formatEventTime(event.date)"
+            [matMenuTriggerFor]="eventMenu"
+            [matMenuTriggerData]="{ event: event }"
+          >
+            <span class="event-title">{{ event.title }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Menu -->
+  <mat-menu #eventMenu="matMenu">
+    <ng-template matMenuContent let-event="event">
+      <div class="event-menu-content">
+        <div class="event-details">
+          <h4>{{ event.title }}</h4>
+          <p *ngIf="event.description">{{ event.description }}</p>
+          <div class="event-meta">
+            <mat-icon [color]="getEventTypeColor(event.type)">{{ getEventTypeIcon(event.type) }}</mat-icon>
+            <span>{{ formatEventTime(event.date) }}</span>
+            <mat-chip [class]="'priority-' + event.priority">
+              {{ event.priority === 'high' ? 'Haute' : event.priority === 'medium' ? 'Moyenne' : 'Basse' }}
+            </mat-chip>
+          </div>
+          <div class="event-tags" *ngIf="event.tags.length > 0">
+            <mat-chip *ngFor="let tag of event.tags">{{ tag }}</mat-chip>
+          </div>
+        </div>
+        
+        <div class="event-actions">
+          <button mat-menu-item (click)="markAsPublished(event)" *ngIf="event.status !== 'published'">
+            <mat-icon>check_circle</mat-icon>
+            Marquer comme publié
+          </button>
+          <button mat-menu-item (click)="deleteEvent(event.id)" color="warn">
+            <mat-icon>delete</mat-icon>
+            Supprimer
+          </button>
+        </div>
+      </div>
+    </ng-template>
+  </mat-menu>
+
+  <!-- Today's Events Sidebar -->
+  <div class="today-sidebar" *ngIf="todayEvents().length > 0">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Aujourd'hui</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="today-event" *ngFor="let event of todayEvents()">
+          <div class="event-time">{{ formatEventTime(event.date) }}</div>
+          <div class="event-content">
+            <div class="event-title">{{ event.title }}</div>
+            <div class="event-type">
+              <mat-icon [color]="getEventTypeColor(event.type)">{{ getEventTypeIcon(event.type) }}</mat-icon>
+              <span>{{ event.type === 'video' ? 'Vidéo' : event.type === 'idea' ? 'Idée' : 'Planification' }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

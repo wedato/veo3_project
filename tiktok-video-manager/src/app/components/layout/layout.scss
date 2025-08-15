@@ -1,0 +1,172 @@
+.sidenav-container {
+  height: 100vh;
+  
+  .sidenav {
+    width: var(--sidebar-width);
+    background-color: var(--tiktok-gray-800);
+    border-right: 1px solid var(--tiktok-gray-700);
+    
+    .sidenav-header {
+      padding: 1rem;
+      border-bottom: 1px solid var(--tiktok-gray-700);
+      
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        .tiktok-icon {
+          color: var(--tiktok-red);
+          font-size: 2rem;
+          width: 2rem;
+          height: 2rem;
+        }
+        
+        h2 {
+          margin: 0;
+          font-size: 1.25rem;
+          font-weight: 600;
+          background: linear-gradient(135deg, var(--tiktok-red), var(--tiktok-pink));
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+      }
+    }
+    
+    .nav-item {
+      margin: 0.25rem 1rem;
+      border-radius: 8px;
+      transition: background-color 0.2s ease;
+      
+      &:hover {
+        background-color: var(--tiktok-gray-700);
+      }
+      
+      &.active {
+        background-color: var(--tiktok-red);
+        color: white;
+        
+        mat-icon {
+          color: white;
+        }
+      }
+      
+      mat-icon {
+        color: var(--tiktok-gray-400);
+      }
+    }
+    
+    .sidenav-footer {
+      position: absolute;
+      bottom: 1rem;
+      left: 0;
+      right: 0;
+      padding: 0 1rem;
+      
+      .theme-toggle {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.5rem;
+        color: var(--tiktok-gray-400);
+        
+        &:hover {
+          background-color: var(--tiktok-gray-700);
+          color: var(--tiktok-white);
+        }
+      }
+    }
+  }
+  
+  .main-content {
+    .toolbar {
+      background-color: var(--tiktok-gray-800);
+      border-bottom: 1px solid var(--tiktok-gray-700);
+      height: var(--header-height);
+      
+      .toolbar-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+      
+      .spacer {
+        flex: 1 1 auto;
+      }
+      
+      button {
+        color: var(--tiktok-white);
+        
+        &:hover {
+          background-color: var(--tiktok-gray-700);
+        }
+      }
+    }
+    
+    .content {
+      padding: 2rem;
+      min-height: calc(100vh - var(--header-height));
+      background-color: var(--tiktok-gray-900);
+    }
+  }
+}
+
+// Light theme overrides
+:host-context(.light-theme) {
+  .sidenav-container {
+    .sidenav {
+      background-color: var(--tiktok-gray-100);
+      border-right: 1px solid var(--tiktok-gray-300);
+      
+      .sidenav-header {
+        border-bottom: 1px solid var(--tiktok-gray-300);
+      }
+      
+      .nav-item {
+        &:hover {
+          background-color: var(--tiktok-gray-200);
+        }
+        
+        mat-icon {
+          color: var(--tiktok-gray-600);
+        }
+      }
+      
+      .sidenav-footer {
+        .theme-toggle {
+          color: var(--tiktok-gray-600);
+          
+          &:hover {
+            background-color: var(--tiktok-gray-200);
+            color: var(--tiktok-gray-900);
+          }
+        }
+      }
+    }
+    
+    .main-content {
+      .toolbar {
+        background-color: var(--tiktok-white);
+        border-bottom: 1px solid var(--tiktok-gray-300);
+        color: var(--tiktok-gray-900);
+        
+        button {
+          color: var(--tiktok-gray-900);
+          
+          &:hover {
+            background-color: var(--tiktok-gray-100);
+          }
+        }
+      }
+      
+      .content {
+        background-color: var(--tiktok-gray-100);
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .sidenav-container .sidenav {
+    width: 100%;
+  }
+}

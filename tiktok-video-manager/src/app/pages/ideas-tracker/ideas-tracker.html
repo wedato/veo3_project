@@ -1,0 +1,268 @@
+<div class="ideas-tracker">
+  <div class="ideas-header">
+    <div class="title-section">
+      <h1>Ideas Tracker</h1>
+      <p>Suivez vos idées de vidéos de la conception à la publication</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="toggleAddForm()" class="add-button">
+      <mat-icon>{{ showAddForm() ? 'close' : 'add' }}</mat-icon>
+      {{ showAddForm() ? 'Annuler' : 'Nouvelle Idée' }}
+    </button>
+  </div>
+
+  <!-- Stats Overview -->
+  <div class="stats-overview">
+    <mat-card class="stats-card">
+      <mat-card-content>
+        <div class="progress-section">
+          <div class="progress-header">
+            <h3>Progression globale</h3>
+            <span class="percentage">{{ getProgressPercentage() }}%</span>
+          </div>
+          <mat-progress-bar mode="determinate" [value]="getProgressPercentage()" color="accent"></mat-progress-bar>
+          <div class="progress-legend">
+            <span>{{ stats().published }} / {{ stats().total }} idées publiées</span>
+          </div>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-item">
+            <mat-icon color="primary">lightbulb</mat-icon>
+            <div class="stat-content">
+              <span class="stat-number">{{ stats().ideas }}</span>
+              <span class="stat-label">Idées</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <mat-icon color="accent">movie_creation</mat-icon>
+            <div class="stat-content">
+              <span class="stat-number">{{ stats().creating }}</span>
+              <span class="stat-label">En création</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <mat-icon style="color: #22c55e">check_circle</mat-icon>
+            <div class="stat-content">
+              <span class="stat-number">{{ stats().published }}</span>
+              <span class="stat-label">Publiées</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <mat-icon color="warn">priority_high</mat-icon>
+            <div class="stat-content">
+              <span class="stat-number">{{ stats().highPriority }}</span>
+              <span class="stat-label">Haute priorité</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Add Idea Form -->
+  @if (showAddForm()) {
+    <mat-card class="add-idea-card">
+      <mat-card-header>
+        <mat-card-title>Ajouter une nouvelle idée</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="ideaForm" (ngSubmit)="onSubmit()">
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Titre de l'idée</mat-label>
+              <input matInput formControlName="title" placeholder="Ex: Routine matinale productive">
+              @if (ideaForm.get('title')?.errors?.['required'] && ideaForm.get('title')?.touched) {
+                <mat-error>Le titre est requis</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Description</mat-label>
+              <textarea matInput formControlName="description" 
+                       rows="3" 
+                       placeholder="Décrivez votre idée de vidéo..."></textarea>
+              @if (ideaForm.get('description')?.errors?.['required'] && ideaForm.get('description')?.touched) {
+                <mat-error>La description est requise</mat-error>
+              }
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Priorité</mat-label>
+              <mat-select formControlName="priority">
+                <mat-option value="high">Haute</mat-option>
+                <mat-option value="medium">Moyenne</mat-option>
+                <mat-option value="low">Basse</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Vues estimées</mat-label>
+              <input matInput type="number" formControlName="estimatedViews" placeholder="50000">
+            </mat-form-field>
+          </div>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Tags (séparés par des virgules)</mat-label>
+              <input matInput formControlName="tags" placeholder="lifestyle, viral, tendance">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Notes</mat-label>
+              <input matInput formControlName="notes" placeholder="Notes supplémentaires...">
+            </mat-form-field>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" mat-button (click)="toggleAddForm()">Annuler</button>
+            <button type="submit" mat-raised-button color="primary" [disabled]="!ideaForm.valid">
+              Ajouter l'Idée
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Filters -->
+  <div class="filters-section">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Rechercher une idée</mat-label>
+      <input matInput (input)="onSearch($event)" placeholder="Tapez pour rechercher...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="status-filter">
+      <mat-label>Statut</mat-label>
+      <mat-select [value]="selectedStatus()" (selectionChange)="onStatusChange($event.value)">
+        <mat-option value="all">Tous les statuts</mat-option>
+        <mat-option value="idea">Idées</mat-option>
+        <mat-option value="creating">En création</mat-option>
+        <mat-option value="published">Publiées</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="priority-filter">
+      <mat-label>Priorité</mat-label>
+      <mat-select [value]="selectedPriority()" (selectionChange)="onPriorityChange($event.value)">
+        <mat-option value="all">Toutes priorités</mat-option>
+        <mat-option value="high">Haute</mat-option>
+        <mat-option value="medium">Moyenne</mat-option>
+        <mat-option value="low">Basse</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <!-- Ideas Grid -->
+  <div class="ideas-grid">
+    @if (filteredIdeas().length === 0) {
+      <div class="no-ideas">
+        <mat-icon>psychology</mat-icon>
+        <h3>Aucune idée trouvée</h3>
+        <p>{{ searchTerm() ? 'Essayez de modifier votre recherche' : 'Commencez par ajouter votre première idée' }}</p>
+      </div>
+    } @else {
+      @for (idea of filteredIdeas(); track idea.id) {
+        <mat-card class="idea-card" [ngClass]="'priority-' + idea.priority">
+          <mat-card-header>
+            <div class="card-header-content">
+              <div class="title-section">
+                <mat-card-title>{{ idea.title }}</mat-card-title>
+                <div class="status-badge">
+                  <mat-icon [color]="statusConfig[idea.status].color">{{ getStatusIcon(idea.status) }}</mat-icon>
+                  <span>{{ getStatusLabel(idea.status) }}</span>
+                </div>
+              </div>
+              <div class="priority-badge" [ngClass]="'priority-' + idea.priority">
+                <mat-icon>flag</mat-icon>
+                <span>{{ priorityConfig[idea.priority].label }}</span>
+              </div>
+            </div>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <p class="idea-description">{{ idea.description }}</p>
+            
+            @if (idea.tags.length > 0) {
+              <div class="tags-container">
+                @for (tag of idea.tags; track tag) {
+                  <mat-chip>{{ tag }}</mat-chip>
+                }
+              </div>
+            }
+            
+            <div class="idea-details">
+              @if (idea.estimatedViews) {
+                <div class="detail-item">
+                  <mat-icon>visibility</mat-icon>
+                  <span>{{ formatViews(idea.estimatedViews) }} vues estimées</span>
+                </div>
+              }
+              
+              <div class="detail-item">
+                <mat-icon>calendar_today</mat-icon>
+                <span>Créé le {{ idea.createdDate | date:'dd/MM/yyyy' }}</span>
+              </div>
+              
+              @if (idea.updatedDate) {
+                <div class="detail-item">
+                  <mat-icon>update</mat-icon>
+                  <span>Modifié le {{ idea.updatedDate | date:'dd/MM/yyyy' }}</span>
+                </div>
+              }
+            </div>
+            
+            @if (idea.notes) {
+              <div class="notes-section">
+                <mat-icon>note</mat-icon>
+                <p>{{ idea.notes }}</p>
+              </div>
+            }
+          </mat-card-content>
+          
+          <mat-card-actions align="end">
+            <button mat-button 
+                    [matMenuTriggerFor]="priorityMenu" 
+                    title="Changer la priorité"
+                    [color]="getPriorityColor(idea.priority)">
+              <mat-icon>flag</mat-icon>
+            </button>
+            
+            @if (idea.status !== 'published') {
+              <button mat-button 
+                      color="primary" 
+                      (click)="moveToNextStatus(idea)" 
+                      title="Passer à l'étape suivante">
+                <mat-icon>arrow_forward</mat-icon>
+                {{ idea.status === 'idea' ? 'Créer' : 'Publier' }}
+              </button>
+            }
+            
+            <button mat-button color="warn" (click)="deleteIdea(idea)" title="Supprimer">
+              <mat-icon>delete</mat-icon>
+            </button>
+
+            <mat-menu #priorityMenu="matMenu">
+              <button mat-menu-item (click)="updatePriority(idea, 'high')">
+                <mat-icon color="warn">flag</mat-icon>
+                <span>Haute priorité</span>
+              </button>
+              <button mat-menu-item (click)="updatePriority(idea, 'medium')">
+                <mat-icon color="accent">flag</mat-icon>
+                <span>Moyenne priorité</span>
+              </button>
+              <button mat-menu-item (click)="updatePriority(idea, 'low')">
+                <mat-icon color="primary">flag</mat-icon>
+                <span>Basse priorité</span>
+              </button>
+            </mat-menu>
+          </mat-card-actions>
+        </mat-card>
+      }
+    }
+  </div>
+</div>

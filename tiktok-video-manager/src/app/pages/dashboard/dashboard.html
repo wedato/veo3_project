@@ -1,0 +1,106 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Overview of your TikTok video performance</p>
+  </div>
+
+  <div class="stats-grid">
+    @for (card of statCards(); track card.title) {
+      <mat-card class="stat-card" [ngClass]="'card-' + card.color">
+        <mat-card-content>
+          <div class="stat-icon">
+            <mat-icon>{{ card.icon }}</mat-icon>
+          </div>
+          <div class="stat-content">
+            <div class="stat-value">{{ card.value }}</div>
+            <div class="stat-title">{{ card.title }}</div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+
+  <div class="dashboard-details">
+    <div class="detail-row">
+      <mat-card class="detail-card">
+        <mat-card-header>
+          <mat-card-title>Best Performing Prompt</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          @if (stats().bestPrompt) {
+            <div class="best-prompt">
+              <h3>{{ stats().bestPrompt?.title }}</h3>
+              <p>Success Rate: <strong>{{ stats().bestPrompt?.successRate }}%</strong></p>
+            </div>
+          } @else {
+            <p class="no-data">No prompts used yet</p>
+          }
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="detail-card">
+        <mat-card-header>
+          <mat-card-title>Most Viewed Video</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          @if (stats().mostViewedVideo) {
+            <div class="most-viewed">
+              <h3>{{ stats().mostViewedVideo?.title }}</h3>
+              <p>Views: <strong>{{ formatNumber(stats().mostViewedVideo?.views || 0) }}</strong></p>
+            </div>
+          } @else {
+            <p class="no-data">No videos published yet</p>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="detail-row">
+      <mat-card class="detail-card">
+        <mat-card-header>
+          <mat-card-title>Recent Activity</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="activity-stats">
+            <div class="activity-item">
+              <span class="activity-label">This Week:</span>
+              <span class="activity-value">{{ stats().videosThisWeek }} videos</span>
+            </div>
+            <div class="activity-item">
+              <span class="activity-label">This Month:</span>
+              <span class="activity-value">{{ stats().videosThisMonth }} videos</span>
+            </div>
+            <div class="activity-item">
+              <span class="activity-label">Growth Rate:</span>
+              <span class="activity-value" [ngClass]="stats().growthRate >= 0 ? 'positive' : 'negative'">
+                {{ stats().growthRate }}%
+              </span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="detail-card">
+        <mat-card-header>
+          <mat-card-title>Quick Actions</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="quick-actions">
+            <button mat-raised-button color="primary" routerLink="/prompts">
+              <mat-icon>lightbulb</mat-icon>
+              Browse Prompts
+            </button>
+            <button mat-raised-button color="accent" routerLink="/ideas">
+              <mat-icon>psychology</mat-icon>
+              Track Ideas
+            </button>
+            <button mat-raised-button routerLink="/calendar">
+              <mat-icon>calendar_today</mat-icon>
+              View Calendar
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
